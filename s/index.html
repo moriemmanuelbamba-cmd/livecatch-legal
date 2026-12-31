@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Essai de sortie</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#f3f6f4;color:#16211c;font:19px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 20px}h1{font-size:27px;line-height:1.2;margin:0 0 12px}
+.code{font-size:76px;font-weight:800;line-height:1;margin:18px 0 6px;color:#0b6b57}
+a.go{display:block;background:#0b6b57;color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:21px;padding:19px;border-radius:14px;margin:20px 0}
+small{color:#55635c;font-size:15px;word-break:break-word}
+</style></head><body><main id="m">
+<section id="dedans" hidden><h1 id="titre">J'essaie de sortir de TikTok…</h1>
+<div id="suite" hidden><p>Touche ce bouton :</p><a class="go" id="go">Ouvrir la boutique</a>
+<div id="rate" hidden><p><b>Rien ne s'est ouvert ?</b> Touche les trois points en haut, puis « Ouvrir dans le navigateur ».</p><p>Le menu ne propose pas ça ? Résultat :</p><div class="code">D</div></div></div></section>
+<section id="dehors" hidden><h1 id="bravo"></h1><p>Ton résultat :</p><div class="code" id="code"></div><p id="sens"></p></section>
+<p><small id="tel"></small></p></main>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),UA=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),android=/Android/.test(UA);
+const tiktok=/BytedanceWebview|musical_ly|trill|TikTok|ByteLocale/i.test(UA);
+const base=location.origin+location.pathname;
+// L'etiquette s= dit comment la page a ete ouverte. Pas de # : il est perdu par intent:// sur Android.
+const sortie=s=>{const l=base+"?s="+s;return android?"intent://"+l.replace(/^https?:\/\//,"")+"#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end":ios?l.replace(/^http/,"x-safari-http"):l;};
+$("tel").textContent=(tiktok?"Dans TikTok. ":"Hors de TikTok. ")+UA;
+const s=new URLSearchParams(location.search).get("s");
+if(tiktok){
+  $("dedans").hidden=false;$("go").href=sortie("bouton");
+  $("go").addEventListener("click",()=>setTimeout(()=>{$("rate").hidden=false;},2500));
+  const montrer=()=>{$("titre").textContent="Ouvre la boutique dans ton navigateur";$("suite").hidden=false;};
+  // iPhone : pas d'essai automatique (TikTok peut remplacer la page par une erreur). Le bouton suffit pour savoir.
+  if(s||ios){montrer();}else{setTimeout(()=>{location.href=sortie("seul");},300);setTimeout(montrer,2500);}
+}else{
+  const r={seul:["A","La page est sortie toute seule. C'est le meilleur résultat."],bouton:["B","La page est sortie après une seule touche. C'est bon aussi."]}[s]||["C","La page est ouverte dans ton navigateur, par le menu de TikTok ou directement."];
+  $("bravo").textContent="Tu es hors de TikTok";$("code").textContent=r[0];$("sens").textContent=r[1];$("dehors").hidden=false;
+}
+</script></body></html>
