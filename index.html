@@ -27,7 +27,8 @@
   <li>Le lieu exact de la livraison, seulement si la cliente le montre elle-même : elle touche « Livrer là où je suis » et accepte sur son téléphone, ou elle place le repère sur la carte. Nous ne suivons jamais sa position. Sans cela, l'adresse écrite suffit.</li>
   <li>Pour les vendeuses : le nom de la boutique, le compte TikTok et les informations de livraison qu'elles renseignent.</li>
   <li>Pour les livreurs : leur prénom, leur numéro WhatsApp, et les messages, notes vocales, photos et positions qu'ils envoient pendant leurs livraisons.</li>
-  <li>Pour les vendeuses qui l'activent : les notifications de leur application de paiement (Wave, Max it, MoMo ou Moov), avec le montant, le nom et parfois le numéro de la personne qui paie. Elles servent seulement à confirmer qu'une commande est payée.</li>
+  <li>Pour les vendeuses qui l'activent : les notifications de leur application de paiement (Wave, Max it, MoMo ou Moov), avec le montant, le nom et parfois le numéro de la personne qui paie. Elles servent seulement à confirmer qu'une commande est payée, ou à voir qu'un paiement a été annulé.</li>
+  <li>Quand une avance est demandée : la capture d'écran du paiement, que la cliente envoie dans la conversation. Notre machine y lit le montant, la date et l'heure, le code de la transaction et, s'ils sont écrits, le nom et le numéro de la personne qui a payé. Elle les compare avec la notification reçue par la vendeuse, seulement pour confirmer le paiement. Cette lecture se fait sur notre propre machine : la capture n'est envoyée à aucun service d'intelligence artificielle. La cliente peut cacher son solde avant de l'envoyer.</li>
 </ul>
 
 <h2>Utilisation</h2>
@@ -35,7 +36,7 @@
 
 <h2>Partage</h2>
 <ul>
-  <li>La vendeuse concernée reçoit la commande (article, prix, nom, commune, adresse). Elle peut lire la conversation de sa cliente, voir ses photos, écouter ses notes vocales et lui répondre elle-même. Elle ne voit que ses propres clientes.</li>
+  <li>La vendeuse concernée reçoit la commande (article, prix, nom, commune, adresse). Elle peut lire la conversation de sa cliente, voir ses photos, écouter ses notes vocales et lui répondre elle-même. Elle voit aussi la capture du paiement et ce que nous y avons lu : si nous ne reconnaissons pas le paiement, c'est elle qui vérifie. Elle ne voit que ses propres clientes.</li>
   <li>Le livreur reçoit le nom, le numéro à appeler, le numéro WhatsApp si la cliente en a donné un, l'adresse et, si la cliente l'a montré, le lieu exact du colis qu'il doit livrer. La vendeuse voit aussi ces numéros.</li>
   <li>Après la commande, la cliente peut s'envoyer un lien de suivi sur son propre WhatsApp. Ce lien marche 60 jours. Il montre une seule commande : le prénom de la cliente, l'article, le prix, ce qui reste à payer, l'adresse de livraison, l'étape, le prénom et le numéro du livreur. Toute personne qui a ce lien voit ces informations. Elle ne peut ni lire la conversation, ni changer l'adresse.</li>
   <li>Pendant la livraison, le livreur peut écrire à la cliente par Live Capture, ou lui envoyer une note vocale, une photo ou l'endroit où il est. Quand la cliente lui répond, ou nous écrit pendant qu'il est en route vers elle, son message, sa note vocale ou sa photo peut lui être transmis. Nous le lui disons à chaque fois. Cela sert seulement à trouver l'endroit et à remettre le colis. Ce que le livreur a reçu sur son téléphone y reste : nous ne pouvons pas l'effacer à sa place.</li>
@@ -46,7 +47,7 @@
 </ul>
 
 <h2>Conservation</h2>
-<p>Les messages, images et notes vocales sont conservés au plus 90 jours, le temps de traiter la commande et un éventuel litige, puis supprimés. Les commandes sont conservées le temps nécessaire au suivi de la livraison. Une notification de paiement est effacée après 24 heures, ou après 48 heures si elle correspond à une commande. La commande garde ensuite l'heure et le montant du paiement, sans le nom de la personne qui a payé.</p>
+<p>Les messages, images et notes vocales sont conservés au plus 90 jours, le temps de traiter la commande et un éventuel litige, puis supprimés. Les commandes sont conservées le temps nécessaire au suivi de la livraison. Une notification de paiement est effacée après 24 heures, ou après 48 heures si elle correspond à une commande. Le nom et le numéro lus sur une capture de paiement sont retirés de la commande après 48 heures. L'image suit la règle des autres images : 90 jours au plus. La commande garde ensuite l'heure, le montant et le code du paiement, sans le nom ni le numéro de la personne qui a payé.</p>
 
 <h2 id="historique">Historique et notifications</h2>
 <p>Quand une cliente commande ou ouvre un lien de suivi, son téléphone reçoit une clé secrète gardée par son navigateur. Cette clé lui permet de retrouver « Mes boutiques » et « Mon historique ». Nous y gardons : la boutique, l'article, la date, le prix et l'étape de la livraison. Son nom, son numéro et son adresse n'y sont pas.</p>
